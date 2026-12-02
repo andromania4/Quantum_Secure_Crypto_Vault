@@ -1,9 +1,0 @@
-# Python
-__pycache__/
-.pytest_cache/
-.venv/
-
-# Vault data and keys created by the CLI: never commit these
-vault/
-clients/
-request.json
