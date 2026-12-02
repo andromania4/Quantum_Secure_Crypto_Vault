@@ -1,0 +1,116 @@
+==============================================================================
+QUANTUM ATTACK LAB - Phase III of the Quantum-Secure Crypto Vault
+==============================================================================
+Quantum simulator: qiskit-aer (Qiskit circuit on the Aer simulator)
+Toy sizes are attacked with a simulated quantum computer. Real key sizes use a
+clearly labelled SIMULATED ORACLE, because no quantum computer can do that yet.
+
+[1] Shor's algorithm: factor N = 15
+  12 qubits (8 counting + 4 work), 1024 shots on qiskit-aer, 0.1 s
+  most frequent measurements y (of 2^8): 192 (27%), 0 (25%), 128 (24%), 64 (24%)
+  base a = 2: period 4: gcd(2^2 - 1, 15) = 3, gcd(+1) = 5
+  [FACTORED] 15 = 3 x 5  (period r = 4; 51% of single shots gave r directly)
+
+[2] Shor's algorithm: factor N = 21
+  15 qubits (10 counting + 5 work), 1024 shots on qiskit-aer, 0.1 s
+  most frequent measurements y (of 2^10): 512 (18%), 0 (17%), 171 (12%), 853 (12%)
+  base a = 2: period 6: gcd(2^3 - 1, 21) = 7, gcd(+1) = 3
+  [FACTORED] 21 = 3 x 7  (period r = 6; 35% of single shots gave r directly)
+
+[3] Shor's algorithm: factor N = 35
+  18 qubits (12 counting + 6 work), 1024 shots on qiskit-aer, 0.3 s
+  most frequent measurements y (of 2^12): 3072 (9%), 1024 (8%), 2048 (7%), 2389 (7%)
+  base a = 2: period 12: gcd(2^6 - 1, 35) = 7, gcd(+1) = 5
+  [FACTORED] 35 = 5 x 7  (period r = 12; 35% of single shots gave r directly)
+
+[4] Shor's algorithm: discrete log, find k with 5^k = 20 (mod 23)
+  15 qubits (two 5-qubit exponent registers + 5-qubit work), 1024 shots on qiskit-aer
+  each shot gives (c, d) with d = k*c (mod 22); 45% had c invertible
+  [SOLVED] k = 5  (check: 5^5 mod 23 = 20)
+
+[5] Toy ECDSA on Bitcoin's curve equation, scaled down: y^2 = x^3 + 7 over F_43
+  group of 31 points (prime, like secp256k1), base point G = (2, 12)
+  owner's public key Q = d*G = (37, 36); signs 'pay 0.1 BTC to Alice' -> (3, 12), verifies: True
+  the attacker sees only Q, G and the signature
+  Shor's ECDLP: 15 qubits on qiskit-aer, 1024 shots; 96% of shots alone reveal the key
+  recovered d = 12 (matches the owner's key: True)
+  forged signature on 'send everything to Mallory' -> (3, 6), verifies under Q: True
+  [BROKEN] classical ECDSA path: private key recovered from the public key
+  classical baseline, baby-step giant-step: d = 12 in 8 group operations (at most about 2 x sqrt(31)); for secp256k1 that is about 2^128 operations
+
+[6] Scale: what breaking real keys would take (published estimates only)
+  curve                                 logical qubits [R17]   classical ops
+  toy curve (y^2 = x^3 + 7 over F_43)                     70           2^2.5
+  NIST P-192                                           1,754            2^96
+  NIST P-224                                           2,042           2^112
+  secp256k1 (Bitcoin) / NIST P-256                     2,330           2^128   (Babbush et al.: ~1,200, 90M Toffoli)
+  NIST P-384                                           3,484           2^192
+  NIST P-521                                           4,719         2^260.5
+  this demo simulated 15 qubits for the toy curve: its oracle is a lookup table,
+  not reversible arithmetic, which is why it is below the 70 of the formula.
+  RSA-2048 (factoring): Shor -> 20,000,000 noisy physical qubits, about 8 hours [GE21]
+  AES-256-GCM (wallet key encryption): Grover key search -> about 2^128 sequential AES evaluations (256/2) [G96]
+  SHA-256 fingerprint / HASH160 address: Grover preimage search -> about 2^128 (SHA-256) / 2^80 (160-bit HASH160) evaluations [G96]
+  ML-KEM-768 (FIPS 203): none known that is efficient; Shor does not apply -> NIST security category 3 (FIPS 203)
+  ML-DSA-65 (FIPS 204): none known that is efficient; Shor does not apply -> NIST security category 3 (FIPS 204)
+  [R17] 9n + 2*ceil(log2 n) + 10, Roetteler et al. 2017   [B26] Babbush et al. 2026
+  [GE21] Gidney and Ekera 2021   [G96] Grover 1996
+
+[7] Harvest now, decrypt later - TODAY: three wallets, one attacker with a copy
+  classic-ecies-wallet.json  secp256k1 ECDH -> HKDF -> AES-256-GCM, key sealed under a password
+  classic-rsa-wallet.json    AES-256-GCM key wrapped with RSA-2048-OAEP, key sealed under a password
+  vault/                     Quantum Vault (real qvault code): ML-KEM-768 -> HKDF -> AES-256-GCM
+  attacker copies them to attacker-disk/ (3 items) and waits. No password is ever used.
+
+[8] Q-DAY: a cryptographically relevant quantum computer exists
+  classical ECIES wallet: static public key -> [SIMULATED ORACLE: Shor ECDLP] -> private key -> ECDH -> AES
+    [BROKEN] wallet key recovered: True
+  classical RSA wallet: N -> [SIMULATED ORACLE: Shor factoring] -> p, q -> private key -> unwrap -> AES
+    [BROKEN] wallet key recovered: True
+  toy ECIES wallet on y^2 = x^3 + 7 over F_43: Shor's ECDLP actually run on the simulator
+    [BROKEN] wallet key recovered: True
+  toy RSA wallet (N = 35, e = 5): Shor's factoring actually run on the simulator
+    [BROKEN] wrapped key recovered: True
+  Quantum Vault copy: what the same attacker can try
+    files: audit.log, entries.json, vault.json
+    wallet's secp256k1 public key anywhere in the copy: False
+    - Shor on the wallet's secp256k1 public key: not possible: only SHA-256(public key) is stored; Grover preimage ~2^128
+    - quantum attack on ML-KEM-768: ML-KEM-768 public key and KEM ciphertexts: ML-KEM rests on Module-LWE, a lattice problem with no hidden group period for Shor's algorithm to find; no efficient quantum attack is known (FIPS 203, NIST category 3)
+    - Grover on AES-256-GCM: AES-256-GCM entry key: Grover's search needs about 2^128 evaluations; out of reach
+    - decrypt 'btc-main' with a guessed ML-KEM key: AES-GCM tag check failed
+    - dictionary attack on the sealed seed (10 common passwords, scrypt): no match
+    control: the owner (ML-DSA-65 key + vault password) still releases the same key: True
+    [HELD] nothing recovered from the ML-KEM-768 / AES-256-GCM vault
+
+[9] On-chain exposure (honest limitation): the vault's own wallet after it spends
+  address tb1qtcgh4v9t0vy57nfe9y25rvrqujhaqqergenyrm
+  before any spend: safe: the address is HASH160(public key); Shor needs the key itself, Grover preimage ~2^80
+  the vault signs a payment (built offline, never broadcast); its witness shows the public key:
+    030bb98f1deb80f50815a34a8c445628512da8fd540061579f19c337b613ed4af8  (HASH160 matches the address: True)
+  [SIMULATED ORACLE: Shor ECDLP] on that key -> private key matches: True
+  attacker signs away the 49,718-sat change left at the same address: signature valid: True
+  [EXPOSED] coins left at a spent-from address are at risk once Q-day comes.
+  The vault protects the key at rest; Bitcoin itself still verifies ECDSA on-chain.
+  Mitigation: send change to a fresh address; full fix needs post-quantum signatures in Bitcoin.
+
+==============================================================================
+Scenario                                      Result    Expected  How
+------------------------------------------------------------------------------
+Shor factoring N=15                           FACTORED  FACTORED  simulated quantum circuit (qiskit-aer, 12 qubits)
+Shor factoring N=21                           FACTORED  FACTORED  simulated quantum circuit (qiskit-aer, 15 qubits)
+Shor factoring N=35                           FACTORED  FACTORED  simulated quantum circuit (qiskit-aer, 18 qubits)
+Shor discrete log mod 23                      SOLVED    SOLVED    simulated quantum circuit (qiskit-aer, 15 qubits)
+Toy ECDSA (y^2=x^3+7 / F_43): Shor ECDLP      BROKEN    BROKEN    simulated quantum circuit (qiskit-aer, 15 qubits)
+Toy ECDSA: classical baby-step giant-step     BROKEN    BROKEN    classical (toy size only)
+HNDL: classical ECIES secp256k1 wallet        BROKEN    BROKEN    SIMULATED ORACLE for Shor ECDLP (real size)
+HNDL: classical RSA-2048 wrapped wallet       BROKEN    BROKEN    SIMULATED ORACLE for Shor factoring (real size)
+HNDL: toy ECIES wallet (F_43)                 BROKEN    BROKEN    simulated quantum circuit (Shor ECDLP)
+HNDL: toy RSA wallet (N=35)                   BROKEN    BROKEN    simulated quantum circuit (Shor factoring)
+HNDL: Quantum Vault (ML-KEM-768+AES-256)      HELD      HELD      same attacker + oracle; Grover bound for AES
+On-chain: P2WPKH address before any spend     SAFE      SAFE      only HASH160(pubkey) public; Grover ~2^80
+On-chain: P2WPKH change after a spend         EXPOSED   EXPOSED   SIMULATED ORACLE (real secp256k1 key)
+------------------------------------------------------------------------------
+classical ECDSA / ECDH / RSA path: BROKEN, key recovered
+PQC vault (ML-KEM-768 + AES-256-GCM): HELD
+13/13 scenarios behaved as expected.
+Saved: results/attack_results.json, results/attack_results.md, results/attack_qubits.png, results/attack_shor_histogram.png

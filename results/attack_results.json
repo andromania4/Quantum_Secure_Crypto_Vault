@@ -1,0 +1,399 @@
+{
+  "generated": "2026-12-01T22:48:28+05:30",
+  "qvault_version": "0.4.0",
+  "python": "3.12.16",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "backend": "qiskit-aer",
+  "qiskit_version": "2.6.2",
+  "shots": 1024,
+  "seed": 2026,
+  "passed": 13,
+  "total": 13,
+  "scenarios": [
+    {
+      "name": "Shor factoring N=15",
+      "result": "FACTORED",
+      "expected": "FACTORED",
+      "method": "simulated quantum circuit (qiskit-aer, 12 qubits)",
+      "detail": "15 = 3 x 5, base 2, period 4",
+      "data": {
+        "N": 15,
+        "base": 2,
+        "period": 4,
+        "factors": [
+          3,
+          5
+        ],
+        "qubits": 12,
+        "backend": "qiskit-aer",
+        "single_shot_period_rate": 0.5078125,
+        "top_measurements": [
+          [
+            192,
+            278
+          ],
+          [
+            0,
+            257
+          ],
+          [
+            128,
+            247
+          ],
+          [
+            64,
+            242
+          ]
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "name": "Shor factoring N=21",
+      "result": "FACTORED",
+      "expected": "FACTORED",
+      "method": "simulated quantum circuit (qiskit-aer, 15 qubits)",
+      "detail": "21 = 3 x 7, base 2, period 6",
+      "data": {
+        "N": 21,
+        "base": 2,
+        "period": 6,
+        "factors": [
+          3,
+          7
+        ],
+        "qubits": 15,
+        "backend": "qiskit-aer",
+        "single_shot_period_rate": 0.349609375,
+        "top_measurements": [
+          [
+            512,
+            182
+          ],
+          [
+            0,
+            170
+          ],
+          [
+            171,
+            127
+          ],
+          [
+            853,
+            122
+          ]
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "name": "Shor factoring N=35",
+      "result": "FACTORED",
+      "expected": "FACTORED",
+      "method": "simulated quantum circuit (qiskit-aer, 18 qubits)",
+      "detail": "35 = 5 x 7, base 2, period 12",
+      "data": {
+        "N": 35,
+        "base": 2,
+        "period": 12,
+        "factors": [
+          5,
+          7
+        ],
+        "qubits": 18,
+        "backend": "qiskit-aer",
+        "single_shot_period_rate": 0.349609375,
+        "top_measurements": [
+          [
+            3072,
+            96
+          ],
+          [
+            1024,
+            84
+          ],
+          [
+            2048,
+            70
+          ],
+          [
+            2389,
+            69
+          ]
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "name": "Shor discrete log mod 23",
+      "result": "SOLVED",
+      "expected": "SOLVED",
+      "method": "simulated quantum circuit (qiskit-aer, 15 qubits)",
+      "detail": "k = 5",
+      "data": {
+        "g": 5,
+        "h": 20,
+        "p": 23,
+        "k": 5,
+        "qubits": 15
+      },
+      "as_expected": true
+    },
+    {
+      "name": "Toy ECDSA (y^2=x^3+7 / F_43): Shor ECDLP",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "simulated quantum circuit (qiskit-aer, 15 qubits)",
+      "detail": "key recovered, forged signature verifies",
+      "data": {
+        "curve": "y^2 = x^3 + 7 over F_43",
+        "n": 31,
+        "G": [
+          2,
+          12
+        ],
+        "Q": [
+          37,
+          36
+        ],
+        "recovered_d": 12,
+        "qubits": 15,
+        "forged_signature_verifies": true
+      },
+      "as_expected": true
+    },
+    {
+      "name": "Toy ECDSA: classical baby-step giant-step",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "classical (toy size only)",
+      "detail": "8 group operations here; ~2^128 for secp256k1",
+      "data": {
+        "group_operations": 8
+      },
+      "as_expected": true
+    },
+    {
+      "name": "HNDL: classical ECIES secp256k1 wallet",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "SIMULATED ORACLE for Shor ECDLP (real size)",
+      "detail": "wallet key recovered",
+      "data": {},
+      "as_expected": true
+    },
+    {
+      "name": "HNDL: classical RSA-2048 wrapped wallet",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "SIMULATED ORACLE for Shor factoring (real size)",
+      "detail": "wallet key recovered",
+      "data": {},
+      "as_expected": true
+    },
+    {
+      "name": "HNDL: toy ECIES wallet (F_43)",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "simulated quantum circuit (Shor ECDLP)",
+      "detail": "wallet key recovered",
+      "data": {},
+      "as_expected": true
+    },
+    {
+      "name": "HNDL: toy RSA wallet (N=35)",
+      "result": "BROKEN",
+      "expected": "BROKEN",
+      "method": "simulated quantum circuit (Shor factoring)",
+      "detail": "wrapped key recovered",
+      "data": {},
+      "as_expected": true
+    },
+    {
+      "name": "HNDL: Quantum Vault (ML-KEM-768+AES-256)",
+      "result": "HELD",
+      "expected": "HELD",
+      "method": "same attacker + oracle; Grover bound for AES",
+      "detail": "no key; AES-256 keeps ~128-bit security under Grover",
+      "data": {
+        "attempts": [
+          [
+            "Shor on the wallet's secp256k1 public key",
+            "not possible: only SHA-256(public key) is stored; Grover preimage ~2^128"
+          ],
+          [
+            "quantum attack on ML-KEM-768",
+            "ML-KEM-768 public key and KEM ciphertexts: ML-KEM rests on Module-LWE, a lattice problem with no hidden group period for Shor's algorithm to find; no efficient quantum attack is known (FIPS 203, NIST category 3)"
+          ],
+          [
+            "Grover on AES-256-GCM",
+            "AES-256-GCM entry key: Grover's search needs about 2^128 evaluations; out of reach"
+          ],
+          [
+            "decrypt 'btc-main' with a guessed ML-KEM key",
+            "AES-GCM tag check failed"
+          ],
+          [
+            "dictionary attack on the sealed seed (10 common passwords, scrypt)",
+            "no match"
+          ]
+        ],
+        "files": [
+          "audit.log",
+          "entries.json",
+          "vault.json"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "name": "On-chain: P2WPKH address before any spend",
+      "result": "SAFE",
+      "expected": "SAFE",
+      "method": "only HASH160(pubkey) public; Grover ~2^80",
+      "detail": "safe: the address is HASH160(public key); Shor needs the key itself, Grover preimage ~2^80",
+      "data": {},
+      "as_expected": true
+    },
+    {
+      "name": "On-chain: P2WPKH change after a spend",
+      "result": "EXPOSED",
+      "expected": "EXPOSED",
+      "method": "SIMULATED ORACLE (real secp256k1 key)",
+      "detail": "public key in witness",
+      "data": {
+        "address": "tb1qtcgh4v9t0vy57nfe9y25rvrqujhaqqergenyrm",
+        "before_spend": "safe: the address is HASH160(public key); Shor needs the key itself, Grover preimage ~2^80",
+        "witness_public_key": "030bb98f1deb80f50815a34a8c445628512da8fd540061579f19c337b613ed4af8",
+        "pubkey_matches_address": true,
+        "recovered_key_matches": true,
+        "theft_spend_signed": true,
+        "change_at_risk": 49718
+      },
+      "as_expected": true
+    }
+  ],
+  "resources": {
+    "ecdlp": [
+      {
+        "curve": "toy curve (y^2 = x^3 + 7 over F_43)",
+        "field_bits": 6,
+        "roetteler_logical_qubits": 70,
+        "classical_bsgs_ops_log2": 2.5,
+        "simulated_qubits_this_demo": 15
+      },
+      {
+        "curve": "NIST P-192",
+        "field_bits": 192,
+        "roetteler_logical_qubits": 1754,
+        "classical_bsgs_ops_log2": 96.0
+      },
+      {
+        "curve": "NIST P-224",
+        "field_bits": 224,
+        "roetteler_logical_qubits": 2042,
+        "classical_bsgs_ops_log2": 112.0
+      },
+      {
+        "curve": "secp256k1 (Bitcoin) / NIST P-256",
+        "field_bits": 256,
+        "roetteler_logical_qubits": 2330,
+        "classical_bsgs_ops_log2": 128.0,
+        "babbush_logical_qubits": 1200,
+        "babbush_toffoli_gates": 90000000
+      },
+      {
+        "curve": "NIST P-384",
+        "field_bits": 384,
+        "roetteler_logical_qubits": 3484,
+        "classical_bsgs_ops_log2": 192.0
+      },
+      {
+        "curve": "NIST P-521",
+        "field_bits": 521,
+        "roetteler_logical_qubits": 4719,
+        "classical_bsgs_ops_log2": 260.5
+      }
+    ],
+    "other": [
+      {
+        "primitive": "RSA-2048 (factoring)",
+        "quantum_attack": "Shor",
+        "estimate": "20,000,000 noisy physical qubits, about 8 hours [GE21]",
+        "status": "broken by a large enough quantum computer"
+      },
+      {
+        "primitive": "AES-256-GCM (wallet key encryption)",
+        "quantum_attack": "Grover key search",
+        "estimate": "about 2^128 sequential AES evaluations (256/2) [G96]",
+        "status": "holds"
+      },
+      {
+        "primitive": "SHA-256 fingerprint / HASH160 address",
+        "quantum_attack": "Grover preimage search",
+        "estimate": "about 2^128 (SHA-256) / 2^80 (160-bit HASH160) evaluations [G96]",
+        "status": "holds"
+      },
+      {
+        "primitive": "ML-KEM-768 (FIPS 203)",
+        "quantum_attack": "none known that is efficient; Shor does not apply",
+        "estimate": "NIST security category 3 (FIPS 203)",
+        "status": "holds"
+      },
+      {
+        "primitive": "ML-DSA-65 (FIPS 204)",
+        "quantum_attack": "none known that is efficient; Shor does not apply",
+        "estimate": "NIST security category 3 (FIPS 204)",
+        "status": "holds"
+      }
+    ],
+    "references": {
+      "R17": "Roetteler, Naehrig, Svore, Lauter, ASIACRYPT 2017 (LNCS 10625)",
+      "B26": "Babbush et al., PRX Quantum 7, 031001 (2026)",
+      "GE21": "Gidney and Ekera, Quantum 5, 433 (2021)",
+      "G96": "Grover, STOC 1996"
+    }
+  },
+  "oracle_log": [
+    {
+      "target": "secp256k1 public key",
+      "method": "SIMULATED ORACLE (stands in for Shor's ECDLP)",
+      "outcome": "private key"
+    },
+    {
+      "target": "RSA-2048 modulus",
+      "method": "SIMULATED ORACLE (stands in for Shor's factoring)",
+      "outcome": "p and q"
+    },
+    {
+      "target": "toy-curve public key (42, 36)",
+      "method": "Shor (simulated quantum circuit, qiskit-aer)",
+      "outcome": "k = 21"
+    },
+    {
+      "target": "RSA modulus N=35",
+      "method": "Shor (simulated quantum circuit, qiskit-aer)",
+      "outcome": "5 x 7"
+    },
+    {
+      "target": "ML-KEM-768 public key and KEM ciphertexts",
+      "method": "none",
+      "outcome": "no attack: Shor's algorithm does not apply to Module-LWE"
+    },
+    {
+      "target": "AES-256-GCM entry key",
+      "method": "Grover (bound only)",
+      "outcome": "about 2^128 evaluations"
+    },
+    {
+      "target": "secp256k1 public key",
+      "method": "SIMULATED ORACLE",
+      "outcome": "unknown key"
+    },
+    {
+      "target": "secp256k1 public key",
+      "method": "SIMULATED ORACLE (stands in for Shor's ECDLP)",
+      "outcome": "private key"
+    }
+  ]
+}

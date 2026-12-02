@@ -1,0 +1,14 @@
+kind,algorithm,quantum_safe,security,public_key_bytes,output_bytes,keygen_us,op1_us,op2_us
+kem,ML-KEM-768,yes,NIST level 3,1184,1088,127.5,33.9,51.0
+kem,ML-KEM-1024,yes,NIST level 5,1568,1568,177.35,45.8,67.9
+kem,X25519,no,128-bit classical,32,32,26.5,55.1,27.4
+kem,ECDH secp256k1,no,128-bit classical,33,33,293.0,580.2,314.5
+kem,RSA-2048 OAEP,no,112-bit classical,294,256,25046.8,18.1,192.9
+kem,RSA-3072 OAEP,no,128-bit classical,422,384,86996.8,32.7,546.3
+signature,ML-DSA-44,yes,NIST level 2,1312,2420,81.3,348.05,89.7
+signature,ML-DSA-65,yes,NIST level 3,1952,3309,139.0,506.2,137.85
+signature,ML-DSA-87,yes,NIST level 5,2592,4627,202.4,733.65,226.3
+signature,ECDSA secp256k1,no,128-bit classical,33,71,306.8,317.4,342.5
+signature,Ed25519,no,128-bit classical,32,64,41.15,41.5,114.3
+signature,RSA-2048 PSS,no,112-bit classical,294,256,35341.05,259.7,28.45
+signature,RSA-3072 PSS,no,128-bit classical,422,384,166001.05,596.8,35.2
