@@ -1,0 +1,5 @@
+# Optional: the Phase III attack lab runs Shor's algorithm as a real Qiskit circuit on the Aer simulator.
+# Without these it falls back to an exact numpy state-vector simulation of the same circuit.
+-r requirements.txt
+qiskit>=1.2
+qiskit-aer>=0.15
